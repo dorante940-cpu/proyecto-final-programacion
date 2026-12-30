@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Final - Formulario de Captura y Portafolio Digital</title>
+  <style>
+    :root {
+      --primario: #1b365d;
+      --secundario: #2c5282;
+      --fondo: #f4f6f9;
+      --blanco: #ffffff;
+      --borde: #cbd5e1;
+      --texto: #1e293b;
+      --texto-suave: #475569;
+      --exito: #15803d;
+      --error: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      background-color: var(--fondo);
+      color: var(--texto);
+    }
+
+    header {
+      background-color: var(--primario);
+      color: var(--blanco);
+      padding: 1.5rem 2rem;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    nav {
+      background-color: var(--secundario);
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+    }
+
+    nav button {
+      background: transparent;
+      color: var(--blanco);
+      border: none;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.95rem;
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+
+    nav button:hover,
+    nav button.activo {
+      background-color: var(--primario);
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .seccion {
+      display: none;
+      background-color: var(--blanco);
+      padding: 2rem;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+    }
+
+    .seccion.activa {
+      display: block;
+    }
+
+    h2 {
+      color: var(--primario);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitulo {
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--borde);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-radius: 4px;
+    }
+
+    legend {
+      color: var(--primario);
+      font-weight: bold;
+      padding: 0 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0.5rem;
+    }
+
+    .campo label {
+      font-size: 0.88rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+      color: var(--texto);
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--borde);
+      border-radius: 3px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      color: var(--texto);
+      background-color: var(--blanco);
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      outline: 2px solid var(--secundario);
+      border-color: var(--secundario);
+    }
+
+    .campo input:invalid:not(:placeholder-shown) {
+      border-color: var(--error);
+    }
+
+    .ayuda {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      margin-top: 0.2rem;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+    }
+
+    .btn-primario {
+      background-color: var(--primario);
+      color: var(--blanco);
+    }
+
+    .btn-primario:hover {
+      background-color: var(--secundario);
+    }
+
+    .btn-secundario {
+      background-color: #e2e8f0;
+      color: var(--texto);
+    }
+
+    .btn-secundario:hover {
+      background-color: #cbd5e1;
+    }
+
+    .btn-peligro {
+      background-color: var(--error);
+      color: var(--blanco);
+    }
+
+    .mensaje {
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 3px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .mensaje.exito {
+      display: block;
+      background-color: #dcfce7;
+      color: var(--exito);
+      border: 1px solid #86efac;
+    }
+
+    .mensaje.error {
+      display: block;
+      background-color: #fee2e2;
+      color: var(--error);
+      border: 1px solid #fca5a5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--borde);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primario);
+      color: var(--blanco);
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .vacio {
+      text-align: center;
+      color: var(--texto-suave);
+      padding: 1.5rem;
+    }
+
+    .tarjeta-repo {
+      border: 1px solid var(--borde);
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+      background-color: #f8fafc;
+    }
+
+    .tarjeta-repo h3 {
+      color: var(--primario);
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background-color: var(--secundario);
+      color: var(--blanco);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      margin-right: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        flex-wrap: wrap;
+        padding: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Sistema de Captura de Clientes y Solicitudes de Crédito</h1>
+    <p>Proyecto Final de Programación &bull; Portafolio Digital y Repositorio Web Indexado</p>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <button type="button" class="activo" onclick="mostrarSeccion('formulario', this)">1. Formulario de Captura</button>
+    <button type="button" onclick="mostrarSeccion('registros', this)">2. Base de Datos (<span id="contador">0</span>)</button>
+    <button type="button" onclick="mostrarSeccion('portafolio', this)">3. Portafolio Unidad 1</button>
+  </nav>
+
+  <main>
+    <!-- SECCIÓN 1: FORMULARIO DE CAPTURA -->
+    <section id="formulario" class="seccion activa">
+      <h2>Solicitud de Crédito Comercial y Registro de Cliente</h2>
+      <p class="subtitulo">Complete todos los campos obligatorios (*). El sistema valida el formato automáticamente antes de registrar la solicitud.</p>
+
+      <div id="alerta" class="mensaje" role="alert"></div>
+
+      <form id="formCredito" novalidate>
+        <fieldset>
+          <legend>Datos de Identificación del Cliente</legend>
+          <div class="grid-3">
+            <div class="campo">
+              <label for="tipoPersona">Tipo de Persona *</label>
+              <select id="tipoPersona" name="tipoPersona" required>
+                <option value="">-- Seleccione --</option>
+                <option value="Natural">Persona Natural</option>
+                <option value="Jurídica">Persona Jurídica</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="documento">Cédula / RIF *</label>
+              <input type="text" id="documento" name="documento"
+                     placeholder="Ej: J-12345678-9 o V-12345678"
+                     pattern="^[VJEGvjeb]-\d{7,9}(-\d)?$"
+                     required>
+              <span class="ayuda">Formato: V/E/J/G seguido de guion y números.</span>
+            </div>
+            <div class="campo">
+              <label for="razonSocial">Nombre Completo / Razón Social *</label>
+              <input type="text" id="razonSocial" name="razonSocial"
+                     placeholder="Ej: Comercializadora del Centro, C.A."
+                     minlength="3" maxlength="100" required>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="campo">
+              <label for="correo">Correo Electrónico *</label>
+              <input type="email" id="correo" name="correo"
+                     placeholder="cliente@empresa.com" required>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono de Contacto *</label>
+              <input type="tel" id="telefono" name="telefono"
+                     placeholder="0414-1234567"
+                     pattern="^\d{4}-\d{7}$" required>
+              <span class="ayuda">Formato: 0414-1234567</span>
+            </div>
+            <div class="campo">
+              <label for="fechaRegistro">Fecha de Solicitud *</label>
+              <input type="date" id="fechaRegistro" name="fechaRegistro" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Condiciones del Crédito Solicitado</legend>
+          <div class="grid-3">
+            <div class="campo">
+              <label for="tipoCredito">Línea de Crédito *</label>
+              <select id="tipoCredito" name="tipoCredito" required>
+                <option value="">-- Seleccione --</option>
+                <option value="Capital de Trabajo">Capital de Trabajo</option>
+                <option value="Importación / Aduanas">Importación / Aduanas</option>
+                <option value="Adquisición de Activos">Adquisición de Activos</option>
+                <option value="Microcrédito Comercial">Microcrédito Comercial</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="monto">Monto Solicitado (USD) *</label>
+              <input type="number" id="monto" name="monto"
+                     placeholder="Ej: 5000" min="500" max="500000" step="100" required>
+              <span class="ayuda">Mínimo $500 – Máximo $500,000</span>
+            </div>
+            <div class="campo">
+              <label for="plazo">Plazo de Pago *</label>
+              <select id="plazo" name="plazo" required>
+                <option value="">-- Seleccione --</option>
+                <option value="30 días">30 días</option>
+                <option value="60 días">60 días</option>
+                <option value="90 días">90 días</option>
+                <option value="180 días">180 días</option>
+                <option value="12 meses">12 meses</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="observaciones">Observaciones / Destino de los Fondos</label>
+            <textarea id="observaciones" name="observaciones" rows="3"
+                      placeholder="Describa brevemente el propósito de la solicitud..."
+                      maxlength="300"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="campo" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+          <input type="checkbox" id="terminos" name="terminos" required style="width: auto;">
+          <label for="terminos" style="margin: 0; font-weight: normal;">
+            Declaro que los datos suministrados son verídicos y autorizo su verificación crediticia. *
+          </label>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn btn-primario">Registrar Solicitud</button>
+          <button type
