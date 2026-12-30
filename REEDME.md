@@ -35,7 +35,3 @@ El proyecto principal (`index.html`) integra en una sola interfaz autónoma:
 proyecto-final-programacion/
 ├── index.html                  # Formulario web interactivo + portafolio indexado
 ├── README.md                   # Documentación principal del repositorio
-├── unidad-1/
-│   ├── practica-html-css/      # Maquetación web semántica, estilos CSS3 y multimedia
-│   └── base-de-datos-excel/    # Control aduanero automatizado (.xlsm) y macros VBA
-└── capturas/                   # Evidencias visuales de funcionamiento y validación
